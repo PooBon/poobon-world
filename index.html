@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poobon World Tour</title>
+<meta name="claude:search" content="A playful retro computer-desktop website for the artist Poobon's world tour: an electric blue pixel desktop with the tour logo as wallpaper, draggable windows for tickets, tour dates and a portrait photo, desktop icons for music platforms, and a taskbar with a start menu, clock and sound toggle, a WHAT THE FUZZ! plugin window with a download button, plus a locked folder icon that asks for a password before it opens. Old operating system style with pixel fonts, menu sounds and an ambient pad. Also called a tour dates page, ticket page or Windows 95 style site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#1d4fe0;--blue-d:#1238b0;--win:#e6e2d8;--edge:#1a1a1a;--red:#ed1e24;--ink:#111;--pix:'Silkscreen','Courier New',monospace;--term:'VT323','Courier New',monospace}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--blue);color:var(--ink);font:21px/1.15 var(--term);overflow:hidden;-webkit-font-smoothing:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0}
+:focus-visible{outline:2px dashed #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.desk{position:fixed;inset:0 0 44px 0;overflow:hidden;background:
+  repeating-conic-gradient(var(--blue) 0 25%,#2156e8 0 50%) 0 0/4px 4px}
+.wall{position:absolute;left:53%;top:50%;width:min(36vw,600px);transform:translate(-50%,-50%);opacity:.95;pointer-events:none;image-rendering:auto;filter:drop-shadow(6px 6px 0 rgba(0,0,0,.35))}
+.icons{position:absolute;left:14px;top:14px;display:grid;gap:14px;z-index:1}
+.icon{width:92px;display:grid;justify-items:center;gap:6px;padding:6px 4px;text-align:center;font:11px/1.2 var(--pix);color:#fff;text-shadow:1px 1px 0 #000}
+.icon img,.icon .ic{width:46px;height:46px;display:block;image-rendering:pixelated}
+.icon .ic{display:grid;place-items:center;background:var(--red);border:2px solid #000;box-shadow:3px 3px 0 #000;font:700 22px var(--pix);color:#fff;text-shadow:none}
+.icon .wtf-ic{border:2px solid #000;box-shadow:3px 3px 0 #000;image-rendering:auto}
+.icon .fold{width:46px;height:40px;display:block;margin-top:3px}
+.icon:hover span,.icon:focus-visible span{background:var(--red);outline:1px dotted #fff}
+.icon span{padding:1px 3px}
+</style>
+<main class="desk" id="desk">
+  <img class="wall" src="logo.webp" alt="Poobon World Tour">
+
+  <nav class="icons" aria-label="Desktop">
+    <a class="icon" href="https://tickets.fomoevents.ca/events/fomoeventsinc/2583287" target="_blank" rel="noopener" data-buy><span class="ic">$</span><span>Tickets</span></a>
+    <a class="icon" href="https://open.spotify.com/artist/4hdsAoRTkGU11DynAg7iTw" target="_blank" rel="noopener"><img src="social-1.png" alt=""><span>Spotify</span></a>
+    <a class="icon" href="https://www.youtube.com/@PooBon" target="_blank" rel="noopener"><img src="social-2.png" alt=""><span>YouTube</span></a>
+    <a class="icon" href="https://soundcloud.com/tetroparja" target="_blank" rel="noopener"><img src="social-3.png" alt=""><span>SoundCloud</span></a>
+    <a class="icon" href="https://music.apple.com/ca/artist/poobon/1190165217" target="_blank" rel="noopener"><img src="social-4.png" alt=""><span>Apple Music</span></a>
+    <button class="icon" type="button" id="wtfIcon" aria-label="Open WHAT THE FUZZ! plugin download"><img class="wtf-ic" src="wtf-icon.png" alt=""><span>WHAT THE FUZZ!.exe</span></button>
+    <button class="icon" type="button" id="folderIcon" aria-label="Open private folder (password required)"><svg class="fold" viewBox="0 0 24 20" shape-rendering="crispEdges"><path d="M0 2h9l2 2h13v16H0z" fill="#ffd400" stroke="#000" stroke-width="1.5"/><rect x="0" y="6" width="24" height="14" fill="#ffe55c" stroke="#000" stroke-width="1.5"/><rect x="9" y="11" width="7" height="6" fill="#000"/><path d="M10.5 11V9a2 2 0 0 1 4 0v2" fill="none" stroke="#000" stroke-width="1.5"/></svg><span>private</span></button>
+  </nav>
+
+  <style>
+  .win{position:absolute;background:var(--win);border:2px solid var(--edge);box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #9a958a,6px 6px 0 rgba(0,0,0,.45);display:flex;flex-direction:column;z-index:2}
+  .win[hidden]{display:none}
+  .bar{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 8px;background:#7c786f;color:#fff;font:700 13px/1 var(--pix);user-select:none;touch-action:none}
+  .win.top .bar{background:var(--red)}
+  .bar b{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar button{width:24px;height:22px;display:grid;place-items:center;background:var(--win);color:#000;border:2px solid;border-color:#fff #333 #333 #fff;font:700 12px var(--pix)}
+  .bar button:active{border-color:#333 #fff #fff #333}
+  .body{padding:14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;background:var(--win);border:2px solid;border-color:#fff #222 #222 #fff;box-shadow:2px 2px 0 #000;font:700 14px var(--pix)}
+  .btn:active{border-color:#222 #fff #fff #222;transform:translate(1px,1px);box-shadow:1px 1px 0 #000}
+  .btn.go{background:var(--red);color:#fff;border-color:#ff8a8d #6a0306 #6a0306 #ff8a8d;font-size:17px;min-height:58px;width:100%}
+  .btn.go:hover{background:#ff3a3f}
+  </style>
+
+  <style>
+  .pass p{font-size:20px;margin-bottom:10px}
+  .pw{display:flex;gap:6px}
+  .pass input{flex:1;width:100%;min-height:44px;padding:0 10px;font:18px/1 Arial,Helvetica,sans-serif;letter-spacing:.08em;color:#000;-webkit-text-fill-color:#000;caret-color:#000;background:#fff;border:2px solid;border-color:#777 #fff #fff #777;opacity:1}
+  .pass .eye{min-height:44px;min-width:64px;padding:0 10px;font-size:12px}
+  .pass input:focus{outline:2px dashed var(--blue);outline-offset:2px}
+  .pass .err{color:var(--red);font-size:19px;min-height:22px;margin:6px 0 4px}
+  .pass .row{display:flex;gap:10px;justify-content:flex-end}
+  .shake{animation:shake .3s}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .empty{display:grid;place-items:center;gap:6px;min-height:180px;background:#fff;border:2px solid;border-color:#777 #fff #fff #777;color:#6b665d;text-align:center;padding:16px;font-size:20px}
+  </style>
+  <section class="win" id="w-pass" data-name="password" hidden style="left:calc(50% - 170px);top:22%;width:min(340px,92vw)">
+    <div class="bar"><b>Enter password</b><button type="button" data-close aria-label="Close password window">×</button></div>
+    <form class="body pass" id="passForm" autocomplete="off">
+      <p>"private" is locked. Enter the password to open it.</p>
+      <label for="pw" class="sr" style="position:absolute;left:-9999px">Password</label>
+      <div class="pw"><input id="pw" type="password" autocomplete="off" spellcheck="false"><button class="btn eye" type="button" id="pwShow" aria-pressed="false">Show</button></div>
+      <p class="err" id="pwErr" aria-live="polite"></p>
+      <div class="row"><button class="btn" type="button" id="pwCancel">Cancel</button><button class="btn" type="submit">OK</button></div>
+    </form>
+  </section>
+
+  <section class="win" id="w-folder" data-name="private" hidden style="left:calc(50% - 220px);top:18%;width:min(440px,92vw)">
+    <div class="bar"><b>C:\private</b><button type="button" data-close aria-label="Close private folder">×</button></div>
+    <div class="body" style="padding:6px">
+      <div class="empty"><span style="font:700 14px var(--pix)">Unlocked</span>This folder is empty.</div>
+    </div>
+  </section>
+
+  <style>
+  .wtf img{display:block;width:100%;border:2px solid;border-color:#777 #fff #fff #777}
+  .wtf h3{font:700 18px var(--pix);margin:12px 0 4px}
+  .wtf p{font-size:20px;margin-bottom:6px}
+  .wtf .meta{color:#5b574f;font-size:18px}
+  .wtf .dl2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+  .wtf .btn.go[aria-disabled=true]{background:#9a958a;border-color:#ccc #555 #555 #ccc;pointer-events:none}
+  .wtf details{margin-top:10px;font-size:18px}
+  .wtf summary{font:700 12px var(--pix);min-height:32px;display:flex;align-items:center}
+  .wtf ol{padding-left:22px}
+  .wtf code{font-size:15px;background:#000;color:#3dff6a;padding:1px 4px;overflow-wrap:anywhere}
+  </style>
+  <section class="win" id="w-wtf" data-name="WHAT THE FUZZ!.exe" hidden style="left:calc(50% - 260px);top:6%;width:min(520px,92vw)">
+    <div class="bar"><b>WHAT THE FUZZ!.exe</b><button type="button" data-close aria-label="Close WHAT THE FUZZ! window">×</button></div>
+    <div class="body wtf">
+      <img src="wtf.webp" alt="WHAT THE FUZZ! plugin: DRIVE and FUZZ knobs beside a cartoon studio on fire">
+      <h3>WHAT THE FUZZ!</h3>
+      <p>Two-knob fuzz and saturation plugin. DRIVE sets the studio on fire, FUZZ melts it.</p>
+      <p class="meta">v1.0.0 · Mac (VST3 + AU) and Windows (VST3) · free · by TATESH AUDIO, art by PooBon</p>
+      <div class="dl2">
+        <a class="btn go" href="https://github.com/PooBon/tatesh-audio/releases/latest/download/WHAT-THE-FUZZ-mac.pkg" target="_blank" rel="noopener" data-buy>⬇ Mac</a>
+        <a class="btn go" href="https://github.com/PooBon/tatesh-audio/releases/latest/download/WHAT-THE-FUZZ-windows.exe" target="_blank" rel="noopener" data-buy>⬇ Windows</a>
+      </div>
+      <details>
+        <summary>How to install</summary>
+        <ol>
+          <li>Download the installer for your computer and open it.</li>
+          <li>Mac: if macOS says it can't be opened, go to System Settings › Privacy &amp; Security and click Open Anyway. Windows: if SmartScreen appears, click More info › Run anyway.</li>
+          <li>Rescan plugins in your DAW. In Ableton: Settings › Plug-ins › Rescan, then find TATESH AUDIO › What The Fuzz.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <section class="win" id="w-tix" data-pin data-name="tickets.exe" style="left:clamp(120px,10vw,200px);top:4%;width:min(450px,34vw)">
+    <div class="bar"><b>tickets.exe</b><button type="button" data-close aria-label="Close tickets window">×</button></div>
+    <div class="body">
+      <style>
+      .tix-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+      .tix-head .ic{flex:none;width:44px;height:44px;display:grid;place-items:center;background:#ffd400;border:2px solid #000;font:700 24px var(--pix)}
+      .tix-city{font:700 clamp(22px,2.4vw,30px)/1 var(--pix);text-transform:uppercase}
+      .tix dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:10px 0 14px;font-size:20px}
+      .tix dt{color:#5b574f}
+      .count{margin:12px 0 0;padding:8px 10px;background:#000;color:#3dff6a;font:22px var(--term);letter-spacing:.04em}
+      .count i{font-style:normal;color:#9f9}
+      </style>
+      <div class="tix">
+        <div class="tix-head"><span class="ic">!</span><div><div class="tix-city">Vancouver</div>Tickets are on sale now</div></div>
+        <dl>
+          <dt>Date</dt><dd>Sat 30 Jan 2027 · 7:00 PM</dd>
+          <dt>Venue</dt><dd>Mansion Nightclub</dd>
+          <dt>Ticket</dt><dd>General admission</dd>
+          <dt>Price</dt><dd>CA$55 + CA$2.75 fee</dd>
+        </dl>
+        <a class="btn go" href="https://tickets.fomoevents.ca/events/fomoeventsinc/2583287" target="_blank" rel="noopener" data-buy>► Buy tickets</a>
+        <p class="count">C:\SHOWTIME&gt; <i id="cd">--d --:--:--</i></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="win" id="w-dates" data-pin data-name="tour_dates.txt" style="left:clamp(120px,10vw,200px);top:calc(4% + 420px);width:min(450px,34vw)">
+    <div class="bar"><b>tour_dates.txt</b><button type="button" data-close aria-label="Close tour dates window">×</button></div>
+    <div class="body" style="padding:6px">
+      <style>
+      .dates{list-style:none;background:#fff;border:2px solid;border-color:#777 #fff #fff #777;max-height:max(120px,calc(100vh - 44px - 4vh - 420px - 80px));overflow:auto}
+      .dates li a,.dates li span.r{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:7px 10px;font-size:22px}
+      .dates li+li{border-top:1px dotted #aaa}
+      .dates a:hover,.dates a:focus-visible{background:var(--blue);color:#fff;outline:none}
+      .dates .tag{font:700 11px var(--pix);padding:3px 6px;border:2px solid currentColor}
+      .dates a .tag{background:var(--red);border-color:var(--red);color:#fff}
+      .dates .soon{color:#6b665d}
+      .dates .past{color:#a6a198}
+      .dates .past .c{text-decoration:line-through}
+      </style>
+      <ul class="dates">
+        <li><a href="https://tickets.fomoevents.ca/events/fomoeventsinc/2583287" target="_blank" rel="noopener" data-buy><span class="c">VANCOUVER</span><span class="tag">BUY</span><span>30.01.27</span></a></li>
+        <li><span class="r soon"><span class="c">SYDNEY</span><span class="tag">SOON</span><span>05.02.27</span></span></li>
+        <li><span class="r soon"><span class="c">MELBOURNE</span><span class="tag">SOON</span><span>12.02.27</span></span></li>
+        <li><span class="r soon"><span class="c">DUSSELDORF</span><span class="tag">SOON</span><span>TBA</span></span></li>
+        <li><span class="r soon"><span class="c">STOCKHOLM</span><span class="tag">SOON</span><span>TBA</span></span></li>
+        <li><span class="r past"><span class="c">TORONTO</span><span></span><span>21.11.26</span></span></li>
+        <li><span class="r past"><span class="c">AMSTERDAM</span><span></span><span>06.11.26</span></span></li>
+        <li><span class="r past"><span class="c">HAMBURG</span><span></span><span>03.10.26</span></span></li>
+        <li><span class="r past"><span class="c">FRANKFURT</span><span></span><span>02.10.26</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="win" id="w-photo" data-pin data-name="poobon.jpg" style="right:4vw;top:5%;width:min(340px,28vw)">
+    <div class="bar"><b>poobon.jpg</b><button type="button" data-close aria-label="Close photo window">×</button></div>
+    <div class="body" style="padding:6px">
+      <style>
+      .pic{display:block;width:100%;aspect-ratio:1100/1560;object-fit:cover;border:2px solid;border-color:#777 #fff #fff #777}
+      .cap{display:flex;justify-content:space-between;font-size:18px;padding:6px 2px 0;color:#5b574f}
+      </style>
+      <img class="pic" src="artist.webp" alt="Poobon">
+      <div class="cap"><span>1100 × 1560</span><span>100%</span></div>
+    </div>
+  </section>
+</main>
+
+<style>
+.task{position:fixed;left:0;right:0;bottom:0;height:44px;z-index:50;display:flex;align-items:center;gap:6px;padding:4px;background:var(--win);border-top:2px solid #fff;box-shadow:0 -2px 0 var(--edge)}
+.start{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;background:var(--win);border:2px solid;border-color:#fff #222 #222 #fff;font:700 14px var(--pix)}
+.start .dot{width:14px;height:14px;background:var(--red);border:2px solid #000}
+.start[aria-expanded=true]{border-color:#222 #fff #fff #222}
+.tasks{display:flex;gap:6px;flex:1;overflow:hidden}
+.tasks button{height:34px;padding:0 12px;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:12px var(--pix);border:2px solid;border-color:#fff #222 #222 #fff;background:var(--win)}
+.tasks button.on{border-color:#222 #fff #fff #222;background:#d6d1c5;font-weight:700}
+.tray{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border:2px solid;border-color:#888 #fff #fff #888;font-size:22px}
+.tray button{display:grid;place-items:center;width:34px;height:30px}
+.tray svg{width:20px;height:20px}
+.tray button.off{opacity:.45}
+.menu{position:fixed;left:4px;bottom:46px;z-index:60;width:250px;display:flex;background:var(--win);border:2px solid var(--edge);box-shadow:inset 2px 2px 0 #fff,4px 4px 0 rgba(0,0,0,.5)}
+.menu[hidden]{display:none}
+.menu .side{width:30px;background:var(--red);color:#fff;font:700 15px var(--pix);writing-mode:vertical-rl;transform:rotate(180deg);padding:10px 6px;text-align:right}
+.menu ul{list-style:none;flex:1;padding:4px}
+.menu a,.menu li button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;font:13px var(--pix);text-align:left}
+.menu a:hover,.menu li button:hover,.menu a:focus-visible{background:var(--blue);color:#fff;outline:none}
+.menu hr{border:0;border-top:2px groove #fff;margin:4px 0}
+</style>
+<div class="menu" id="menu" hidden>
+  <div class="side">POOBON 2027</div>
+  <ul>
+    <li><a href="https://tickets.fomoevents.ca/events/fomoeventsinc/2583287" target="_blank" rel="noopener" data-buy>► Buy Vancouver tickets</a></li>
+    <li><button type="button" data-open="w-tix">tickets.exe</button></li>
+    <li><button type="button" data-open="w-dates">tour_dates.txt</button></li>
+    <li><button type="button" data-open="w-photo">poobon.jpg</button></li>
+    <li><button type="button" data-open="w-wtf">WHAT THE FUZZ!.exe</button></li>
+    <li><hr></li>
+    <li><a href="https://open.spotify.com/artist/4hdsAoRTkGU11DynAg7iTw" target="_blank" rel="noopener">Spotify</a></li>
+    <li><a href="https://music.apple.com/ca/artist/poobon/1190165217" target="_blank" rel="noopener">Apple Music</a></li>
+  </ul>
+</div>
+<footer class="task">
+  <button class="start" id="start" type="button" aria-expanded="false" aria-controls="menu"><span class="dot"></span>Start</button>
+  <div class="tasks" id="tasks"></div>
+  <div class="tray">
+    <button id="snd" type="button" aria-pressed="true" aria-label="Sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+    <span id="clock">12:00</span>
+  </div>
+</footer>
+
+<style>
+@media (max-width:820px){
+  body{overflow:auto}
+  .desk{position:relative;inset:auto;min-height:100%;padding:16px 12px 70px;display:flex;flex-direction:column;gap:18px}
+  .wall{position:static;transform:none;width:100%;order:-2}
+  .icons{position:static;order:-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .icon{width:auto}
+  .win{position:static;width:auto!important;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #9a958a,4px 4px 0 rgba(0,0,0,.45)}
+  #w-dates{order:1}#w-photo{order:2}
+  .tasks{display:none}
+  .dates{max-height:none}
+}
+</style>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const wins = [...document.querySelectorAll('.win')];
+  const wide = matchMedia('(min-width: 821px)');
+
+  // ---------- Windows: focus, drag, close, taskbar ----------
+  let z = 10;
+  function focusWin(w) {
+    wins.forEach((x) => x.classList.toggle('top', x === w));
+    w.style.zIndex = ++z;
+    paintTasks();
+  }
+  function paintTasks() {
+    $('tasks').innerHTML = wins.filter((w) => w.hasAttribute('data-pin') || !w.hidden).map((w) =>
+      `<button type="button" data-task="${w.id}" class="${!w.hidden && w.classList.contains('top') ? 'on' : ''}">${w.dataset.name}</button>`).join('');
+  }
+  function openWin(id) { const w = $(id); w.hidden = false; focusWin(w); sfx.open(); }
+
+  wins.forEach((w) => {
+    w.addEventListener('pointerdown', () => focusWin(w));
+    w.querySelector('[data-close]').addEventListener('click', (e) => {
+      e.stopPropagation(); w.hidden = true; sfx.close(); paintTasks();
+    });
+    const bar = w.querySelector('.bar');
+    bar.addEventListener('pointerdown', (e) => {
+      if (!wide.matches || e.target.closest('button')) return;
+      const desk = $('desk').getBoundingClientRect();
+      const r = w.getBoundingClientRect();
+      const dx = e.clientX - r.left, dy = e.clientY - r.top;
+      w.style.right = 'auto';
+      bar.setPointerCapture(e.pointerId);
+      const move = (ev) => {
+        const x = Math.max(-r.width + 80, Math.min(desk.width - 80, ev.clientX - dx));
+        const y = Math.max(0, Math.min(desk.height - 30, ev.clientY - dy));
+        w.style.left = x + 'px'; w.style.top = y + 'px';
+      };
+      const up = () => { bar.removeEventListener('pointermove', move); bar.removeEventListener('pointerup', up); };
+      bar.addEventListener('pointermove', move);
+      bar.addEventListener('pointerup', up);
+    });
+  });
+  $('tasks').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-task]'); if (!b) return;
+    const w = $(b.dataset.task);
+    if (!w.hidden && w.classList.contains('top')) { w.hidden = true; sfx.close(); paintTasks(); }
+    else openWin(w.id);
+  });
+  focusWin($('w-tix'));
+
+  // ---------- WHAT THE FUZZ! download ----------
+  $('wtfIcon').addEventListener('click', () => openWin('w-wtf'));
+
+  // ---------- Password-locked folder ----------
+  // Only a SHA-256 hash of the password is stored here, not the password itself.
+  const PASS_HASH = '180efb69399c1c93704cd8d02ef25211f5bd8b1884d3a50e1056b25d15f9dd56';
+  let unlocked = false;
+  try { unlocked = sessionStorage.getItem('poobon-private') === 'open'; } catch (e) {}
+  const sha = async (t) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+
+  $('folderIcon').addEventListener('click', () => {
+    if (unlocked) { openWin('w-folder'); return; }
+    $('pwErr').textContent = ''; $('pw').value = ''; $('pw').type = 'password'; $('pwShow').textContent = 'Show';
+    openWin('w-pass');
+    setTimeout(() => $('pw').focus(), 30);
+  });
+  $('pwShow').addEventListener('click', () => {
+    const pw = $('pw'), show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    $('pwShow').textContent = show ? 'Hide' : 'Show';
+    $('pwShow').setAttribute('aria-pressed', show);
+    pw.focus();
+  });
+  $('pwCancel').addEventListener('click', () => { $('w-pass').hidden = true; sfx.close(); paintTasks(); });
+  $('passForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    let ok = false;
+    try { ok = (await sha($('pw').value)) === PASS_HASH; } catch (err) {}
+    if (ok) {
+      unlocked = true;
+      try { sessionStorage.setItem('poobon-private', 'open'); } catch (err) {}
+      $('w-pass').hidden = true; $('pw').value = '';
+      sfx.unlock(); openWin('w-folder');
+    } else {
+      $('pwErr').textContent = 'Wrong password. Try again.';
+      const w = $('w-pass'); w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake');
+      sfx.error(); $('pw').select();
+    }
+  });
+
+  // ---------- Start menu ----------
+  const menu = $('menu'), start = $('start');
+  const setMenu = (open) => { menu.hidden = !open; start.setAttribute('aria-expanded', open); };
+  start.addEventListener('click', (e) => { e.stopPropagation(); setMenu(menu.hidden); sfx.open(); });
+  menu.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-open]');
+    if (b) openWin(b.dataset.open);
+    setMenu(false);
+  });
+  document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !menu.contains(e.target) && e.target !== start) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+  // ---------- Clock and countdown (show time as set on Ticket Tailor) ----------
+  const showAt = new Date('2027-01-30T19:00:00-05:00');
+  const p2 = (n) => String(n).padStart(2, '0');
+  const tick = () => {
+    const now = new Date();
+    $('clock').textContent = `${p2(now.getHours())}:${p2(now.getMinutes())}`;
+    let s = Math.max(0, Math.floor((showAt - now) / 1000));
+    const d = Math.floor(s / 86400); s %= 86400;
+    $('cd').textContent = `${d}d ${p2(Math.floor(s / 3600))}:${p2(Math.floor(s % 3600 / 60))}:${p2(s % 60)}`;
+  };
+  tick(); setInterval(tick, 1000);
+
+  // ---------- PS5-style sounds and ambient pad ----------
+  let ctx = null, pad = null, on = true;
+  try { on = localStorage.getItem('poobon-sound') !== 'off'; } catch (e) {}
+  function audio() {
+    if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+    if (ctx.state === 'suspended') ctx.resume();
+    if (!pad) startPad();
+    return ctx;
+  }
+  function tone(freq, dur, vol, type, slide, delay) {
+    if (!on) return;
+    const c = audio(); if (!c) return;
+    const t = c.currentTime + (delay || 0);
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(c.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  }
+  var sfx = {
+    hover: () => tone(1900, 0.045, 0.03, 'sine', 2300),
+    select: () => { tone(880, 0.12, 0.05); tone(1320, 0.18, 0.045, 'sine', null, 0.06); },
+    open: () => tone(520, 0.14, 0.05, 'triangle', 980),
+    close: () => tone(900, 0.14, 0.05, 'triangle', 420),
+    error: () => { tone(180, 0.22, 0.06, 'square'); tone(140, 0.3, 0.05, 'square', null, 0.12); },
+    unlock: () => { tone(784, 0.15, 0.05); tone(1046, 0.15, 0.05, 'sine', null, 0.09); tone(1568, 0.35, 0.045, 'sine', null, 0.18); },
+    buy: () => { tone(660, 0.3, 0.05, 'triangle'); tone(990, 0.3, 0.045, 'triangle', null, 0.06); tone(1320, 0.4, 0.04, 'sine', null, 0.12); }
+  };
+  function startPad() {
+    const c = ctx;
+    const master = c.createGain(); master.gain.value = on ? 0.022 : 0;
+    const filter = c.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 480; filter.Q.value = 0.7;
+    const len = c.sampleRate * 6, ir = c.createBuffer(2, len, c.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+    const rev = c.createConvolver(); rev.buffer = ir;
+    const wet = c.createGain(); wet.gain.value = 0.9;
+    const dry = c.createGain(); dry.gain.value = 0.35;
+    master.connect(filter);
+    filter.connect(dry).connect(c.destination);
+    filter.connect(rev).connect(wet).connect(c.destination);
+    [55, 82.41, 110, 130.81, 196].forEach((f, i) => {
+      [-10, 10].forEach((det) => {
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = i % 2 ? 'triangle' : 'sine';
+        o.frequency.value = f; o.detune.value = det;
+        g.gain.value = i === 4 ? 0.08 : 0.25;
+        o.connect(g).connect(master); o.start();
+      });
+    });
+    const lfo = c.createOscillator(), lg = c.createGain();
+    lfo.frequency.value = 0.04; lg.gain.value = 200;
+    lfo.connect(lg).connect(filter.frequency); lfo.start();
+    pad = master;
+  }
+
+  const snd = $('snd');
+  const paint = () => {
+    snd.classList.toggle('off', !on);
+    snd.setAttribute('aria-pressed', on);
+    snd.setAttribute('aria-label', on ? 'Sound on' : 'Sound off');
+    $('wave').style.display = on ? '' : 'none';
+  };
+  paint();
+  snd.addEventListener('click', () => {
+    on = !on;
+    try { localStorage.setItem('poobon-sound', on ? 'on' : 'off'); } catch (e) {}
+    paint();
+    if (on) { audio(); sfx.select(); }
+    if (pad) pad.gain.setTargetAtTime(on ? 0.022 : 0, ctx.currentTime, 0.4);
+  });
+
+  const hits = 'a, button';
+  document.addEventListener('pointerdown', () => { if (on) audio(); }, { passive: true });
+  document.addEventListener('keydown', () => { if (on) audio(); });
+  document.addEventListener('pointerover', (e) => {
+    const el = e.target.closest(hits);
+    if (el && !el.contains(e.relatedTarget)) sfx.hover();
+  });
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest(hits);
+    if (!el || el === snd || el.matches('[data-close], [data-task], #start, [data-open], #folderIcon, #wtfIcon, #pwCancel, #pwShow, [type=submit]')) return;
+    if (el.matches('[data-buy]')) sfx.buy(); else sfx.select();
+  });
+}
+</script>
+</body>
+</html>
