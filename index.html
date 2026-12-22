@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Poobon World Tour</title>
-<meta name="claude:search" content="A concert tour website for the artist Poobon built as a retro computer desktop made of chrome. The wallpaper is a live liquid-metal 3D globe on a pixel-dithered blue glow. Draggable metal windows hold tickets, tour dates, a portrait and a free audio plugin; picking a city spins the globe there. Has desktop icons, a start menu, a falling-files arcade mini game that wins you a password, a password-locked folder and console-style sounds. Also called a Y2K or old operating system style tour dates page.">
+<meta name="claude:search" content="A concert tour website for the artist Poobon built as a retro computer desktop made of chrome. The wallpaper is a live liquid-metal 3D globe on a pixel-dithered blue glow. Draggable metal windows hold tickets, tour dates, a portrait and a free audio plugin; picking a city spins the globe there. Has desktop icons, a start menu, a memory game with 16 chrome cubes that wins you a password, a password-locked folder and console-style sounds. Also called a Y2K or old operating system style tour dates page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
     <a class="icon" href="https://www.youtube.com/@PooBon" target="_blank" rel="noopener"><i style="--m:url(social-2.png)"></i><span>YouTube</span></a>
     <a class="icon" href="https://soundcloud.com/tetroparja" target="_blank" rel="noopener"><i style="--m:url(social-3.png)"></i><span>SoundCloud</span></a>
     <button class="icon" type="button" data-open="w-wtf" data-s="open"><img src="wtf-icon.png" alt=""><span>WHAT THE FUZZ!.exe</span></button>
-    <button class="icon" type="button" data-open="w-game" data-s="open"><svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 6h14v2h3v3h1v7h-1v2h-4v-2h-2v-2H8v2H6v2H2v-2H1v-7h1V8h3z" fill="url(#fm)"/><path d="M6 9h2v2h2v2H8v2H6v-2H4v-2h2z" fill="#111"/><path d="M17 9h2v2h-2z" fill="#ed1e24"/><path d="M15 12h2v2h-2z" fill="#2456f0"/></svg><span>THE DROP.exe</span></button>
+    <button class="icon" type="button" data-open="w-game" data-s="open"><svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 7h14v14H2z" fill="url(#fm)"/><path d="M2 7h1V6h1V5h1V4h1V3h16v1h-1v1h-1v1h-1v1h-1z" fill="#fff"/><path d="M16 7h1V6h1V5h1V4h1V3h2v14h-1v1h-1v1h-1v1h-1v1h-2z" fill="#6d717c"/><path d="M6 10h6v4h-2v2H8v-3h2v-1H6zM8 17h2v2H8z" fill="#ed1e24"/></svg><span>CUBES.exe</span></button>
     <button class="icon" type="button" id="folder" data-s="open"><svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><defs><linearGradient id="fm" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#a9adb8"/><stop offset=".54" stop-color="#7d818d"/><stop offset="1" stop-color="#eceef2"/></linearGradient></defs><path d="M1 3h9l2 3h11v15H1z" fill="#8b8f9b"/><path d="M1 8h22v13H1z" fill="url(#fm)"/><path d="M9 13h6v5H9zM10 11h1v2h-1zM13 11h1v2h-1zM11 10h2v1h-2z" fill="#111"/></svg><span>private</span></button>
   </nav>
 
@@ -128,23 +128,39 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
     </div>
   </section>
 
-  <section class="win" id="w-game" data-name="THE DROP.exe" hidden style="left:calc(50% - 190px);top:2%;width:min(380px,calc((100vh - 170px) * .857))">
+  <section class="win" id="w-game" data-name="CUBES.exe" hidden style="left:calc(50% - 190px);top:2%;width:min(380px,calc(100vh - 210px))">
     <style>
-    .play{position:relative;overflow:hidden;background:#050506}
-    #gc{display:block;width:100%;aspect-ratio:6/7;touch-action:none}
-    .over{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:12px;padding:18px;text-align:center;background:#050506d9}
-    .over p{font-size:23px;max-width:26ch}
-    .over .btn{width:min(100%,250px)}
-    .over .key{font:400 clamp(20px,6.4vw,27px)/1.3 var(--wide);color:#fff;user-select:all;padding:12px 10px;width:100%;background:#000;box-shadow:inset 0 0 0 2px var(--blue)}
+    #w-game .in{position:relative;padding:12px}
+    .say{min-height:52px;font-size:22px;line-height:1.15}
+    #cubes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;touch-action:manipulation}
+    .cube{position:relative;aspect-ratio:1;container-type:size;perspective:420px}
+    .cube:focus-visible{outline-offset:0}
+    .box{position:absolute;inset:11%;transform-style:preserve-3d;transform:translateZ(-39cqw) rotateX(-13deg) rotateY(-16deg);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+    .cube:hover .box{transform:translateZ(-32cqw) rotateX(-6deg) rotateY(-6deg)}
+    .cube.open .box{transform:translateZ(-39cqw) rotateX(-13deg) rotateY(164deg)}
+    .box i{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;box-shadow:inset 2px 2px 0 #fff9,inset -2px -2px 0 #0006}
+    .box .f{background:linear-gradient(150deg,#fff,#b9bdc8 42%,#7f838f 52%,#e4e6ec);transform:translateZ(39cqw);font:400 36cqw/1 var(--wide);color:#0a0a0c}
+    .box .b{background:#0c0c12;transform:rotateY(180deg) translateZ(39cqw);box-shadow:inset 0 0 0 3px #c3c7d1}
+    .box .l,.box .r{background:linear-gradient(180deg,#a5a9b5,#5b5e68)}.box .r{transform:rotateY(90deg) translateZ(39cqw)}.box .l{transform:rotateY(-90deg) translateZ(39cqw)}
+    .box .t{background:linear-gradient(90deg,#fff,#d2d5dd);transform:rotateX(90deg) translateZ(39cqw)}
+    .box svg{width:78%;height:78%}
+    .cube.done .b{background:#2456f0;box-shadow:inset 0 0 0 3px #fff}
+    .cube.done .l,.cube.done .r{background:#14379e}.cube.done .t{background:#7ea0ff}
+    .cube.done{animation:pop .5s}@keyframes pop{40%{transform:scale(1.16)}}
+    .cube.no{animation:sh .3s}
+    .over{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:12px;padding:18px;text-align:center;background:#050506e0}
+    .over p{font-size:23px;max-width:26ch}.over .btn{width:min(100%,250px)}
+    .over .key{font:400 clamp(20px,6.4vw,27px)/1.3 var(--wide);user-select:all;padding:12px 10px;width:100%;background:#000;box-shadow:inset 0 0 0 2px var(--blue)}
     .code{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:#000;color:#7ea0ff;font-size:22px}
     .code b{color:#fff;font-weight:400;letter-spacing:.12em}
     </style>
-    <div class="bar"><b>THE DROP.exe</b><button type="button" data-close data-s="close" aria-label="Close game">X</button></div>
-    <div class="play">
-      <canvas id="gc" width="720" height="840" role="img" aria-label="Game: move the tray to catch falling music files and avoid red viruses"></canvas>
-      <div class="over" id="over" aria-live="polite"></div>
+    <div class="bar"><b>CUBES.exe</b><button type="button" data-close data-s="close" aria-label="Close game">X</button></div>
+    <div class="in">
+      <p class="say" id="say" aria-live="polite"></p>
+      <div id="cubes" role="group" aria-label="16 cubes, 8 matching pairs"></div>
+      <div class="over" id="over" hidden></div>
     </div>
-    <div class="code"><span>password</span><b id="code"></b></div>
+    <div class="code"><span id="score"></span><b id="code" aria-label="Password so far"></b></div>
   </section>
 
   <section class="win" id="w-pass" data-name="password" hidden style="left:calc(50% - 170px);top:24%;width:340px">
@@ -161,7 +177,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
       <div class="f"><input id="pw" type="password" autocomplete="off" spellcheck="false"><button class="btn" type="button" id="show">Show</button></div>
       <p id="err" aria-live="polite"></p>
       <button class="btn" type="submit" data-s="none" style="width:100%">Open</button>
-      <button class="hint" type="button" data-open="w-game" data-s="open">No password? Win it in THE DROP.exe</button>
+      <button class="hint" type="button" data-open="w-game" data-s="open">No password? Win it in CUBES.exe</button>
     </form>
   </section>
 
@@ -203,7 +219,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 </style>
 <div class="menu" id="menu" hidden><div>
   <span id="hot"></span>
-  <button type="button" data-open="w-game" data-s="open">Play THE DROP.exe</button>
+  <button type="button" data-open="w-game" data-s="open">Play CUBES.exe</button>
   <button type="button" data-open="w-tix" data-s="open">tickets.exe</button>
   <button type="button" data-open="w-dates" data-s="open">tour_dates.txt</button>
   <button type="button" data-open="w-pic" data-s="open">poobon.jpg</button>
@@ -361,7 +377,8 @@ function openWin(id, stay) { const w = $(id); w.hidden = false; front(w); if (!w
     close: () => tone(1174.66, .2, .06, 0, .005, 587),
     grab: () => tone(900, .05, .05), drop: () => tone(600, .09, .06), type: () => tone(3200 + Math.random() * 400, .03, .025),
     catch: (n) => { const f = 440 * 2 ** ([0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24, 27][(n - 1) % 12] / 12); tone(f, .35, .08); tone(f * 2, .25, .03, .03); },
-    hit: () => { tone(160, .35, .16, 0, .005, 55); tone(233, .2, .08, .02); },
+    flip: (n) => { tone(n === 2 ? 988 : 784, .16, .07); tone(n === 2 ? 1976 : 1568, .1, .025, .03); },
+    miss: () => tone(330, .25, .06, 0, .01, 220),
     error: () => { tone(220, .2, .12); tone(185, .3, .12, .14); },
     unlock: () => [784, 1046.5, 1318.5, 1568, 2093].forEach((f, i) => tone(f, 1.2, .055, i * .08)),
     buy: () => [1046.5, 1318.5, 1568, 2093].forEach((f, i) => tone(f, 1, .055, i * .07))
@@ -383,91 +400,64 @@ function openWin(id, stay) { const w = $(id); w.hidden = false; front(w); if (!w
 }
 </script>
 <script>
-// ---------- THE DROP: catch the right files, dodge the viruses, win the password ----------
-var game = { on: false, things: [], x: 360 };
+// ---------- CUBES: find the 8 matching pairs, win the password ----------
 {
-  const G = game, c = $('gc'), x = c.getContext('2d'), W = 720, H = 840, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const word = [[64, 118, 97], [81, 123, 118, 116], [90, 103, 36]].map((p) => String.fromCharCode(...p.map((n) => n ^ 23)));
-  const levels = [{ ext: 'WAV', need: 8, speed: 300, gap: .66, bad: .26 }, { ext: 'FLAC', need: 10, speed: 385, gap: .54, bad: .34 }, { ext: 'MP3', need: 12, speed: 475, gap: .45, bad: .4 }];
-  const play = (k, ...a) => { if (sfx[k]) sfx[k](...a); };
-  let lv = 0, got = 0, lives = 3, wait = 0, safe = 0, shake = 0, bits = [], keys = 0, last = 0;
-  G.x = W / 2; let aim = W / 2;
-
-  const bg = document.createElement('canvas'); bg.width = 120; bg.height = 140;
-  { const b = bg.getContext('2d'), B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]; b.fillStyle = '#050506'; b.fillRect(0, 0, 120, 140); b.fillStyle = '#17349a';
-    for (let j = 0; j < 140; j++) for (let i = 0; i < 120; i++) if (Math.max(0, (j - 45) / 110) > (B[(j & 3) * 4 + (i & 3)] + .5) / 16) b.fillRect(i, j, 1, 1); }
-  const metal = (y, h) => { const g = x.createLinearGradient(0, y, 0, y + h); [[0, '#fff'], [.44, '#c3c7d1'], [.52, '#858995'], [.9, '#dfe2e8'], [1, '#fff']].forEach(([a, k]) => g.addColorStop(a, k)); return g; };
-  const text = (s, X, Y, size, col, al = 'center') => { x.font = `700 ${size}px Silkscreen, monospace`; x.textAlign = al; x.fillStyle = col; x.fillText(s, X, Y); };
-  const file = (t) => {
-    const w = 92, h = 106, X = t.x - w / 2, Y = t.y - h / 2;
-    x.beginPath(); x.moveTo(X, Y); x.lineTo(X + w - 26, Y); x.lineTo(X + w, Y + 26); x.lineTo(X + w, Y + h); x.lineTo(X, Y + h); x.closePath();
-    x.fillStyle = t.bad ? '#ed1e24' : metal(Y, h); x.fill(); x.lineWidth = 4; x.strokeStyle = '#000'; x.stroke();
-    x.beginPath(); x.moveTo(X + w - 26, Y); x.lineTo(X + w - 26, Y + 26); x.lineTo(X + w, Y + 26); x.closePath(); x.fillStyle = t.bad ? '#8d0a0e' : '#6d717c'; x.fill(); x.stroke();
-    if (t.bad) { x.fillStyle = '#000'; x.fillRect(t.x - 26, t.y - 18, 16, 16); x.fillRect(t.x + 10, t.y - 18, 16, 16); for (let i = 0; i < 4; i++) x.fillRect(t.x - 26 + i * 14, t.y + 12, 9, 14); text('VIRUS', t.x, t.y + 46, 17, '#fff'); }
-    else { x.fillStyle = '#2456f0'; x.fillRect(X, t.y + 2, w, 34); text(t.ext, t.x, t.y + 28, t.ext.length > 3 ? 25 : 29, '#fff'); }
+  const art = { // 12 x 12 pixel pictures
+    vinyl: ['....GGGG....', '..GGGGGGGG..', '.GGWGGGGGGG.', '.GWGGGGGGGG.', 'GGGGRRRRGGGG', 'GGGGRKKRGGGG', 'GGGGRKKRGGGG', 'GGGGRRRRGGGG', '.GGGGGGGGWG.', '.GGGGGGGWGG.', '..GGGGGGGG..', '....GGGG....'],
+    mic: ['....WWWW....', '...WGWGWW...', '...WWGWGW...', '...WGWGWW...', '...WWGWGW...', '...RRRRRR...', '....GGGG....', '....GGGG....', '....GGGG....', '....GGGG....', '....GGGG....', '.....GG.....'],
+    headphones: ['...BBBBBB...', '..BBBBBBBB..', '.BB......BB.', '.B........B.', 'BB........BB', 'BB........BB', 'WWW......WWW', 'WWW......WWW', 'WWW......WWW', 'WWW......WWW', 'WWW......WWW', '.WW......WW.'],
+    note: ['....YYYYYYYY', '....YYYYYYYY', '....YY....YY', '....YY....YY', '....YY....YY', '....YY....YY', '....YY....YY', '..YYYY..YYYY', '.YYYYY.YYYYY', '.YYYYY.YYYYY', '..YYY...YYY.', '............'],
+    fire: ['.....R......', '.....RR.....', '....RRR..R..', '..R.RRRR.R..', '..RRRROR.RR.', '.RRROOORRRR.', '.RROOOOORRR.', '.RROOYOOORR.', '.RROYYYOORR.', '.RROYYYYORR.', '..RROYYORR..', '...RRRRRR...'],
+    heart: ['............', '..PPP..PPP..', '.PWPPPPPPPP.', 'PWPPPPPPPPPP', 'PPPPPPPPPPPP', 'PPPPPPPPPPPP', '.PPPPPPPPPP.', '..PPPPPPPP..', '...PPPPPP...', '....PPPP....', '.....PP.....', '............'],
+    cassette: ['............', 'WWWWWWWWWWWW', 'WRRRRRRRRRRW', 'WRRRRRRRRRRW', 'WWWWWWWWWWWW', 'WKKWKKKKWKKW', 'WKWWWKKWWWKW', 'WKKWKKKKWKKW', 'WWWWWWWWWWWW', 'WWGGGGGGGGWW', 'WWGGGGGGGGWW', '............'],
+    bolt: ['......CCCC..', '.....CCCC...', '....CCCC....', '...CCCC.....', '..CCCCCCCC..', '..CCCCCCC...', '.....CCC....', '....CCC.....', '....CC......', '...CC.......', '...C........', '............']
   };
-  const code = () => { $('code').textContent = word.map((w, i) => i < lv ? w : '_'.repeat(w.length)).join(''); };
-  const draw = () => {
-    x.save(); x.imageSmoothingEnabled = false; x.drawImage(bg, 0, 0, W, H);
-    if (shake > 0 && !calm) x.translate((Math.random() - .5) * 22 * shake, (Math.random() - .5) * 22 * shake);
-    G.things.forEach(file);
-    const tx = G.x, ty = H - 74;
-    if (!(safe > 0 && Math.floor(safe * 12) % 2)) {
-      x.fillStyle = '#000'; x.fillRect(tx - 86, ty - 4, 172, 50); x.fillStyle = metal(ty, 42); x.fillRect(tx - 82, ty, 164, 42);
-      x.fillStyle = '#0a0a0c'; x.fillRect(tx - 66, ty + 8, 132, 8); x.fillStyle = '#ed1e24'; x.fillRect(tx + 54, ty + 24, 12, 10); text('POOBON', tx - 12, ty + 36, 17, '#0a0a0c');
+  const ink = { G: '#9ea2ae', W: '#fff', R: '#ff3238', K: '#0c0c12', B: '#5b86ff', Y: '#ffd43a', O: '#ff8a1f', P: '#ff6fb5', C: '#35e0ff' };
+  const pic = (n) => `<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${art[n].map((r, y) => [...r].map((c, x) => c === '.' ? '' : `<path d="M${x} ${y}h1.02v1.02h-1.02z" fill="${ink[c]}"/>`).join('')).join('')}</svg>`;
+  const word = String.fromCharCode(...[64, 118, 97, 81, 123, 118, 116, 90, 103, 36].map((n) => n ^ 23));
+  const shown = [0, 1, 2, 3, 4, 5, 6, 8, 10], fx = (k, ...a) => { if (sfx[k]) sfx[k](...a); };
+  const board = $('cubes'); let deck = [], up = [], pairs = 0, moves = 0, timer = 0;
+  const say = (s) => { $('say').textContent = s; };
+  const label = (i) => { const b = board.children[i], o = b.classList.contains('open'); b.setAttribute('aria-label', `Cube ${i + 1}, ${o ? deck[i] + (b.classList.contains('done') ? ', matched' : '') : 'closed'}`); };
+  const status = () => { $('score').textContent = `pairs ${pairs}/8  moves ${moves}`; $('code').textContent = word.slice(0, shown[pairs]).padEnd(10, '_'); };
+  const deal = () => {
+    clearTimeout(timer); deck = Object.keys(art).flatMap((n) => [n, n]); up = []; pairs = moves = 0;
+    for (let i = 15; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    board.innerHTML = deck.map((n, i) => `<button class="cube" type="button" data-s="none" data-n="${i}"><span class="box"><i class="f">?</i><i class="b"></i><i class="l"></i><i class="r"></i><i class="t"></i></span></button>`).join('');
+    deck.forEach((n, i) => label(i)); $('over').hidden = true; status();
+    say('Flip two cubes. Find all 8 pairs to win the password.');
+  };
+  const shut2 = () => { clearTimeout(timer); up.forEach((i) => { board.children[i].classList.remove('open', 'no'); label(i); }); up = []; };
+  const win = () => {
+    fx('unlock'); say('');
+    $('over').innerHTML = `<h2 class="big">You win</h2><p>All 8 pairs in ${moves} moves. Here is the password to the private folder:</p><div class="key">${word}</div><button class="btn buy" type="button" data-g="folder">Open the folder</button><button class="btn" type="button" data-g="copy">Copy password</button><button class="btn" type="button" data-g="again">Play again</button>`;
+    $('over').hidden = false; $('over').querySelector('.btn').focus({ preventScroll: true });
+  };
+  board.addEventListener('click', (e) => {
+    const b = e.target.closest('.cube'); if (!b || b.classList.contains('open')) return;
+    if (up.length === 2) shut2();
+    const i = +b.dataset.n; b.querySelector('.b').innerHTML = pic(deck[i]); b.classList.add('open'); up.push(i); label(i); fx('flip', up.length);
+    if (up.length < 2) return;
+    moves++; const [p, q] = up;
+    if (deck[p] === deck[q]) {
+      pairs++; up = []; status(); [p, q].forEach((k) => { board.children[k].classList.add('done'); label(k); });
+      setTimeout(() => fx('catch', pairs + 2), 260); say(pairs < 8 ? 'Match! You unlocked another piece of the password.' : 'That was the last pair!');
+      if (pairs === 8) timer = setTimeout(win, 1100);
+    } else {
+      status(); say('Not a match. Remember where they are.');
+      timer = setTimeout(() => { up.forEach((k) => board.children[k].classList.add('no')); fx('miss'); timer = setTimeout(shut2, 320); }, 850);
     }
-    bits.forEach((b) => { x.fillStyle = b.c; x.globalAlpha = Math.min(1, b.t * 2.5); x.fillRect(b.x - 5, b.y - 5, 10, 10); }); x.globalAlpha = 1;
-    x.fillStyle = '#050506cc'; x.fillRect(0, 0, W, 62);
-    const L = levels[Math.min(lv, 2)]; text(`${L.ext} ${got}/${L.need}`, 22, 43, 32, '#fff', 'left');
-    for (let i = 0; i < 3; i++) { x.fillStyle = i < lives ? '#ed1e24' : '#34353c'; const X = W - 48 - i * 44; [[0, 6, 30, 12], [4, 0, 10, 6], [16, 0, 10, 6], [4, 18, 22, 6], [10, 24, 10, 6]].forEach((q) => x.fillRect(X + q[0], 16 + q[1], q[2], q[3])); }
-    x.restore();
-  };
-  const burst = (X, Y, col) => { for (let i = 0; i < 14; i++) { const a = Math.random() * 6.28, v = 120 + Math.random() * 300; bits.push({ x: X, y: Y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 160, t: .6, c: Math.random() < .5 ? col : '#fff' }); } };
-  const show = (html) => { $('over').innerHTML = html; $('over').hidden = false; const b = $('over').querySelector('.btn'); if (b) b.focus({ preventScroll: true }); };
-  const clear = () => { G.things = []; wait = .3; got = 0; };
-  const run = () => { $('over').hidden = true; G.on = true; last = 0; requestAnimationFrame(step); };
-  const restart = () => { lv = 0; lives = 3; safe = 0; bits = []; clear(); code(); run(); };
-  const lose = () => { G.on = false; play('error'); show(`<h2 class="big">Game over</h2><p>Too many viruses. You got to level ${lv + 1} of 3.</p><button class="btn buy" type="button" data-g="start">Try again</button>`); };
-  const next = () => {
-    G.on = false; lv++; code(); clear();
-    if (lv < 3) { play('unlock'); lives = Math.min(3, lives + 1); show(`<h2 class="big">Level ${lv} clear</h2><p>You unlocked part of the password: <span style="color:#fff">${word[lv - 1]}</span></p><p>Now catch the ${levels[lv].ext} files.</p><button class="btn buy" type="button" data-g="go">Level ${lv + 1}</button>`); }
-    else { play('unlock'); show(`<h2 class="big">You win</h2><p>Here is the password to the private folder:</p><div class="key">${word.join('')}</div><button class="btn buy" type="button" data-g="folder">Open the folder</button><button class="btn" type="button" data-g="copy">Copy password</button>`); }
-  };
-  function step(now) {
-    if (!G.on) return;
-    if ($('w-game').hidden || document.hidden) { G.on = false; show('<h2 class="big">Paused</h2><button class="btn buy" type="button" data-g="go">Continue</button>'); return; }
-    const dt = Math.min(.04, last ? (now - last) / 1000 : .016), L = levels[lv]; last = now;
-    if (keys) aim = Math.max(82, Math.min(W - 82, G.x + keys * 1100 * dt));
-    G.x += (aim - G.x) * (keys ? 1 : 1 - Math.exp(-dt * 26));
-    safe -= dt; shake = Math.max(0, shake - dt * 3); wait -= dt;
-    if (wait <= 0) { wait = L.gap * (.8 + Math.random() * .4); let X; do X = 60 + Math.random() * (W - 120); while (Math.abs(X - (G.px || 0)) < 110); G.px = X; G.things.push({ x: X, y: -60, bad: Math.random() < L.bad, ext: L.ext, v: L.speed * (.9 + Math.random() * .25) }); }
-    let done = 0;
-    G.things = G.things.filter((t) => {
-      t.y += t.v * dt;
-      if (t.y > H - 128 && t.y < H - 30 && Math.abs(t.x - G.x) < (t.bad ? 96 : 122)) {
-        if (!t.bad) { got++; burst(t.x, H - 90, '#2456f0'); play('catch', got); if (got >= L.need) done = 1; return false; }
-        if (safe <= 0) { lives--; safe = 1; shake = 1; burst(t.x, H - 90, '#ed1e24'); play('hit'); if (lives <= 0) done = 2; return false; }
-      }
-      return t.y < H + 70;
-    });
-    bits = bits.filter((b) => { b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 900 * dt; return (b.t -= dt) > 0; });
-    draw();
-    if (done === 1) next(); else if (done === 2) lose(); else requestAnimationFrame(step);
-  }
-  const intro = () => { lv = 0; code(); show('<h2 class="big">The Drop</h2><p>Catch the falling music files. Dodge the red viruses. Clear 3 levels to win the password to the private folder.</p><button class="btn buy" type="button" data-g="start">Play</button><p style="font-size:19px;color:#a2a5b0">Move with your mouse, finger or arrow keys</p>'); draw(); };
-  $('over').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-g]'); if (!b) return; const g = b.dataset.g;
-    if (g === 'start') restart(); else if (g === 'go') run();
-    else if (g === 'copy') navigator.clipboard.writeText(word.join('')).then(() => { b.textContent = 'Copied'; }, () => { b.textContent = 'Select it above'; });
-    else if (g === 'folder') $('folder').click();
   });
-  const move = (e) => { const r = c.getBoundingClientRect(); aim = Math.max(82, Math.min(W - 82, (e.clientX - r.left) / r.width * W)); };
-  document.addEventListener('pointermove', (e) => { if (G.on && (e.pointerType === 'mouse' || e.target === c)) move(e); });
-  c.addEventListener('pointerdown', (e) => { move(e); c.setPointerCapture(e.pointerId); });
-  const dir = { ArrowLeft: -1, ArrowRight: 1, a: -1, d: 1 };
-  document.addEventListener('keydown', (e) => { if (G.on && dir[e.key]) { keys = dir[e.key]; e.preventDefault(); } });
-  document.addEventListener('keyup', (e) => { if (dir[e.key] === keys) keys = 0; });
-  intro(); if (document.fonts) document.fonts.load('700 30px Silkscreen').then(() => { if (!G.on) draw(); }, () => {});
+  board.addEventListener('keydown', (e) => {
+    const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 4, ArrowUp: -4 }[e.key], n = document.activeElement.dataset.n;
+    if (d && n && board.children[+n + d]) { e.preventDefault(); board.children[+n + d].focus(); }
+  });
+  $('over').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-g]'); if (!b) return;
+    if (b.dataset.g === 'again') deal(); else if (b.dataset.g === 'folder') $('folder').click();
+    else navigator.clipboard.writeText(word).then(() => { b.textContent = 'Copied'; }, () => { b.textContent = 'Select it above'; });
+  });
+  deal();
 }
 </script>
 <script src="three.min.js"></script>
