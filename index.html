@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Poobon World Tour</title>
-<meta name="claude:search" content="A concert tour website for the artist Poobon built as a retro computer desktop made of chrome. The wallpaper is a live liquid-metal 3D globe on a pixel-dithered blue glow. Draggable metal windows hold tickets, tour dates, a portrait and a free audio plugin; picking a city spins the globe there. Has desktop icons, a start menu, a merch shop window with product pictures, a memory game with 16 chrome cubes that wins you a password, a password-locked folder and console-style sounds. Also called a Y2K or old operating system style tour dates page.">
+<meta name="claude:search" content="A concert tour website for the artist Poobon in a Y2K jelly style: an old computer desktop on a teal cloudy sky, with a live 3D see-through green pager covered in dripping pink slime and chrome thorns. Its working screen shows the chosen tour date. Draggable windows hold tickets, tour dates, merch, a free audio plugin and a memory game that wins a password. Also called a frutiger, bubblegum or Windows 95 style tour page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
@@ -18,6 +18,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 :focus-visible{outline:2px dashed #fff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="preload" as="image" href="sky.webp">
 </head>
 <body>
 
@@ -39,10 +40,10 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .icon .t{display:grid;place-items:center;background:var(--red);-webkit-mask:none;mask:none;font:700 24px var(--pix);box-shadow:inset 2px 2px 0 #ff9295,inset -2px -2px 0 #7a0508}
 .icon img{border:2px solid #d9dce3}
 </style>
-<canvas id="dither" aria-hidden="true"></canvas>
+<div id="dither" aria-hidden="true"></div>
 <main class="desk" id="desk">
   <div class="stage">
-    <canvas id="globe" role="img" aria-label="Chrome globe showing the tour cities. Drag to spin it, or choose a city in the tour dates window."></canvas>
+    <canvas id="globe" role="img" aria-label="Clear green gadget covered in pink slime. Its screen shows the chosen tour date. Drag to turn it, or press its buttons to change city."></canvas>
     <h1 class="logo"><span>Poobon World Tour</span><i></i></h1>
   </div>
   <nav class="icons" aria-label="Desktop">
@@ -80,12 +81,12 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
     .cmd::after{content:'_';animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
     </style>
     <div class="bar"><b>tickets.exe</b><button type="button" data-close data-s="close" aria-label="Close tickets">X</button></div>
-    <div class="in" aria-live="polite">
-      <h2 class="big" id="city"></h2>
+    <div class="in">
+      <div class="lcd" aria-live="polite"><h2 class="big" id="city"></h2>
       <p id="info"></p>
+      <p class="cmd" id="cmd"></p></div>
       <a class="btn buy" id="buy" data-s="buy" href="https://tickets.fomoevents.ca/events/fomoeventsinc/2583287" target="_blank" rel="noopener">Buy tickets</a>
       <div class="wait" id="wait" hidden></div>
-      <p class="cmd" id="cmd"></p>
     </div>
   </section>
 
@@ -254,6 +255,46 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
   <span id="clock"></span>
 </footer>
 
+<style>
+/* Y2K jelly theme */
+:root{--bg:#1f9da3;--blue:#0f8f96;--red:#ff4fae;--face:#d9d6cd;--metal:linear-gradient(180deg,#f1efe8,#d9d6cd);--dark:linear-gradient(90deg,#8d9a9a,#b4bcba);--lcd:linear-gradient(180deg,#b4ff86,#62ea62)}
+body{background:#1f9da3}
+#dither{image-rendering:auto;background:url(sky.webp) center/cover}
+.stage{left:0;top:0;width:100%;height:100%;aspect-ratio:auto;transform:none}
+.logo{width:min(27vw,390px);bottom:1.5%;filter:drop-shadow(0 3px 0 #063d42) drop-shadow(0 8px 18px #0008)}
+.icon span{background:#0b757b;text-shadow:none}.icon:hover span,.icon:focus-visible span{background:#ff4fae}
+.icon i,.icon img,.icon svg{filter:drop-shadow(1px 2px 0 #0006)}.icon .t{box-shadow:inset 2px 2px 0 #ffc4e4,inset -2px -2px 0 #a3126a}
+.icon i:not(.t){background:linear-gradient(180deg,#fff,#c3c7d1 44%,#8b8f9b 52%,#f7f8fa)}
+.win{background:var(--face);padding:3px;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #57564f,0 0 0 1px #3a3a36,0 16px 34px #04383c66}
+.bar{color:#f4f4ee;min-height:30px}.win.top .bar{background:linear-gradient(90deg,#ff4fae,#ff9ad4 55%,#c6ff2e);color:#31051f}
+.bar button{background:var(--face);box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #57564f,0 0 0 1px #0005}.bar button:hover{background:#c6ff2e;color:#111}
+.in{background:var(--face);color:#1b1c19;box-shadow:none}
+.btn{background:var(--face);box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #6b6a62,0 0 0 1px #3a3a36}
+.btn.buy{border-radius:16px;color:#4a0530;background:radial-gradient(120% 70% at 50% 0,#fff 0,#ffd3ec 22%,#ff8fd0 46%,#ff4fae 78%,#ff8fd0);box-shadow:inset 0 3px 3px #fffd,inset 0 -5px 9px #c2107a99,0 0 0 1px #b01a72,0 5px 14px #ff4fae77}
+.btn.buy:hover{filter:brightness(1.06) saturate(1.1)}.btn.buy:active{transform:translateY(2px)}
+.big{background:none;color:#1b1c19;-webkit-text-fill-color:currentColor}
+#w-tix .in{padding:12px}
+.lcd{background:repeating-linear-gradient(0deg,#0a7a2a14 0 1px,#0000 1px 3px),repeating-linear-gradient(90deg,#0a7a2a14 0 1px,#0000 1px 3px),var(--lcd);color:#07220c;padding:12px 13px;margin-bottom:12px;border:5px solid #0a0f0d;border-radius:9px;box-shadow:inset 0 3px 8px #06401a66}
+.lcd .big{color:#07220c}#info{margin:6px 0 0}.cmd{margin-top:8px;padding:0;background:none;box-shadow:none;color:#07220c}
+.wait{border-color:#8d8b82;color:#3b3a35}
+.dates{background:#fff;color:#1b1c19;box-shadow:inset 1px 1px 0 #57564f,inset -1px -1px 0 #fff;scrollbar-color:#8d8b82 #e9e7e0}.dates li{border-color:#dcdad2}
+.dates button:hover{background:#d6fbfb}.dates [aria-pressed=true]{background:#c6ff2e!important;color:#111}.dates .gone button{color:#7a786f}.dates .gone [aria-pressed=true]{color:#111}
+.dates a{background:linear-gradient(180deg,#ffc4e4,#ff4fae 60%);color:#3d0327}.dates a:hover{background:#ffd3ec}
+.task{background:var(--face);box-shadow:inset 0 1px 0 #fff,0 -1px 0 #57564f}.task button{background:var(--face);box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #57564f,0 0 0 1px #0004}
+.task button.on,.task [aria-expanded=true]{background:#c6ff2e;color:#111;box-shadow:inset 1px 1px 0 #57564f}
+.menu{background:var(--face);box-shadow:inset 1px 1px 0 #fff,0 0 0 1px #3a3a36,0 14px 30px #04383c88}.menu div{background:var(--face);color:#1b1c19}.menu a:hover,.menu button:hover{background:#c6ff2e}
+.menu .hot{background:linear-gradient(180deg,#ffb4de,#ff6fbe);color:#3d0327;border-color:#c2107a}.menu .hot:hover{background:#ffd3ec}
+#shop a,#shop small i{color:#1b1c19}#shop small,#w-merch p,#w-wtf small{color:#55534b}#shop{scrollbar-color:#8d8b82 #e9e7e0}
+.hint{color:#07626a}.hint:hover{color:#c2107a}#err{color:#b3003c}
+.over{background:#e4ffd8f2;color:#07220c}.over .big{color:#07220c}.over .key,.code{background:#0a0f0d;color:#8dff74}.over .key{box-shadow:none}.code b{color:#c9ffb8}
+.box .f{background:linear-gradient(150deg,#f0ffc0,#c6ff2e 40%,#8fd80c 58%,#dcff80)}.box .l,.box .r{background:linear-gradient(180deg,#9be01a,#5fa800)}.box .t{background:#eaffa0}
+.box .b{background:#083c40}.cube.done .b{background:#ff6fbe}.cube.done .l,.cube.done .r{background:#c2107a}.cube.done .t{background:#ffb4de}
+#w-priv .in{color:#1b1c19}
+:focus-visible{outline-color:#07220c}
+@media (min-width:1001px) and (max-width:1240px){.stage{left:0;width:100%}}
+@media (max-width:1000px){.stage{position:relative;grid-column:1/-1;width:100vw;height:51svh;margin-inline:-14px}.stage #globe{-webkit-mask:linear-gradient(#000 90%,#0000);mask:linear-gradient(#000 90%,#0000)}.logo{width:min(58%,300px);bottom:1%}}
+</style>
+
 <script>
 var $ = (id) => document.getElementById(id);
 // To put a show on sale, add its ticket link as url. Shows move to "played" by themselves.
@@ -354,18 +395,6 @@ function openWin(id, stay) { const w = $(id); w.hidden = false; front(w); if (!w
   const tick = () => { const n = new Date(); $('clock').textContent = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0'); };
   tick(); setInterval(tick, 5000);
 
-  // Blue pixel-dithered glow behind the globe.
-  const B = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21];
-  const paint = () => {
-    const c = $('dither'), W = c.width = Math.ceil(innerWidth / 3), H = c.height = Math.ceil(innerHeight / 3), x = c.getContext('2d'), im = x.createImageData(W, H), D = im.data;
-    const r = document.querySelector('.stage').getBoundingClientRect(), cx = (r.left + r.width / 2) / 3, cy = wide.matches ? (r.top + r.height / 2) / 3 : r.height / 6, R = r.width / 3;
-    for (let j = 0, p = 0; j < H; j++) for (let i = 0; i < W; i++, p += 4) {
-      const v = 1.12 - Math.hypot(i - cx, j - cy) / R * 1.05, on = v > (B[(j & 7) * 8 + (i & 7)] + .5) / 64;
-      D[p] = on ? 36 : 5; D[p + 1] = on ? 86 : 5; D[p + 2] = on ? 240 : 8; D[p + 3] = 255;
-    }
-    x.putImageData(im, 0, 0);
-  };
-  paint(); let q; addEventListener('resize', () => { clearTimeout(q); q = setTimeout(paint, 120); });
 }
 </script>
 
@@ -395,29 +424,31 @@ function openWin(id, stay) { const w = $(id); w.hidden = false; front(w); if (!w
       const o = ctx.createOscillator(), g = ctx.createGain(); o.type = i % 2 ? 'triangle' : 'sine'; o.frequency.value = f; o.detune.value = det; g.gain.value = i === 4 ? .08 : .24; o.connect(g).connect(pad); o.start();
     }));
     const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = .05; lg.gain.value = 190; l.connect(lg).connect(lp.frequency); l.start();
-    [196, 293.66, 392, 587.33, 783.99].forEach((f, i) => tone(f, 2.6, .045, i * .12, .5));
+    [523, 659, 784, 1047].forEach((f, i) => beep(f, i * .08, .06));
     paint();
   };
-  function tone(f, dur, vol, delay = 0, attack = .005, to) {
+  function tone(f, dur, vol, delay = 0, to, type = 'sine') {
     if (!on || !ctx) return;
     const t = ctx.currentTime + delay, o = ctx.createOscillator(), g = ctx.createGain();
-    o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
-    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + attack); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    o.connect(g); g.connect(bus); g.connect(verb); o.start(t); o.stop(t + dur + .05);
+    o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .003); g.gain.setValueAtTime(vol, t + dur * .55); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(bus); o.start(t); o.stop(t + dur + .02); // dry: straight to the output, no reverb
   }
+  const pop = (a, b, d = .07, v = .16, w = 0) => tone(a, d, v, w, b), beep = (f, w = 0, d = .055, v = .035) => tone(f, d, v, w, 0, 'square');
   sfx = {
-    move: () => tone(2637, .06, .04),
-    select: () => { tone(1318.5, .35, .07); tone(1975.5, .45, .045, .05); },
-    fly: () => { tone(392, .7, .06, 0, .1, 784); tone(1568, .6, .035, .35); },
-    open: () => { tone(520, .22, .06, 0, .02, 1040); tone(1568, .5, .04, .12); },
-    close: () => tone(1174.66, .2, .06, 0, .005, 587),
-    grab: () => tone(900, .05, .05), drop: () => tone(600, .09, .06), type: () => tone(3200 + Math.random() * 400, .03, .025),
-    catch: (n) => { const f = 440 * 2 ** ([0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24, 27][(n - 1) % 12] / 12); tone(f, .35, .08); tone(f * 2, .25, .03, .03); },
-    flip: (n) => { tone(n === 2 ? 988 : 784, .16, .07); tone(n === 2 ? 1976 : 1568, .1, .025, .03); },
-    miss: () => tone(330, .25, .06, 0, .01, 220),
-    error: () => { tone(220, .2, .12); tone(185, .3, .12, .14); },
-    unlock: () => [784, 1046.5, 1318.5, 1568, 2093].forEach((f, i) => tone(f, 1.2, .055, i * .08)),
-    buy: () => [1046.5, 1318.5, 1568, 2093].forEach((f, i) => tone(f, 1, .055, i * .07))
+    move: () => pop(620, 900, .028, .05),
+    select: () => pop(340, 980, .07),
+    fly: () => { beep(1319); beep(1760, .075); },
+    open: () => { pop(260, 620, .07); pop(420, 1150, .07, .14, .06); },
+    close: () => { pop(900, 420, .06); pop(520, 190, .08, .15, .05); },
+    grab: () => pop(300, 420, .035, .12), drop: () => pop(260, 120, .07, .2),
+    type: () => beep(1900 + Math.random() * 300, 0, .02, .02),
+    flip: (n) => pop(n === 2 ? 480 : 380, n === 2 ? 1300 : 1000, .06),
+    miss: () => { pop(420, 260, .09); pop(320, 160, .11, .16, .1); },
+    catch: (n) => { const f = 523.25 * 2 ** ([0, 2, 4, 7, 9, 12, 14, 16, 19, 21][(n - 1) % 10] / 12); beep(f); beep(f * 1.5, .06, .08); },
+    error: () => { beep(196, 0, .1, .06); beep(196, .14, .16, .06); },
+    unlock: () => [659, 784, 988, 1319].forEach((f, i) => beep(f, i * .07, i === 3 ? .16 : .055)),
+    buy: () => { [1047, 1319, 1568].forEach((f, i) => beep(f, i * .06)); pop(500, 1500, .09, .14, .18); }
   };
   paint();
   $('snd').addEventListener('click', () => {
@@ -496,107 +527,127 @@ function openWin(id, stay) { const w = $(id); w.hidden = false; front(w); if (!w
   deal();
 }
 </script>
+<script src="shapes.js"></script>
 <script src="three.min.js"></script>
 <script>
-// ---------- Liquid chrome globe ----------
+// ---------- Jelly gadget: green case, live screen, pink slime, chrome thorns ----------
 {
   const cv = $('globe'), T = window.THREE, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let gl = null;
   try { gl = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { cv.hidden = true; }
-  const img = new Image();
-  img.onload = () => { if (gl) build(); };
-  img.src = 'land.png';
+  const sky = new Image(); sky.onload = () => { if (gl) build(); }; sky.src = 'sky.webp';
 
   function build() {
-    gl.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
-    gl.toneMapping = T.ACESFilmicToneMapping; gl.toneMappingExposure = 1.15;
-    const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 20); cam.position.z = 4.75;
+    gl.setPixelRatio(Math.min(devicePixelRatio || 1, 1.6)); gl.toneMapping = T.NoToneMapping;
+    const scene = new T.Scene(), cam = new T.PerspectiveCamera(24, 1, .1, 60), Z = 15; cam.position.z = Z;
 
-    // A small light studio: long white strips and one red panel, seen only as reflections.
-    const room = new T.Scene(); room.background = new T.Color(0x020203);
+    // Reflections: a bright studio with sky colours.
+    const room = new T.Scene(); room.background = new T.Color(0x8fa6aa);
     const lamp = (x, y, z, w, h, c, k) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m); };
-    lamp(-5, 4, 4, 2.2, 7, 0xffffff, 9); lamp(5, 5, 2, 7, 1, 0xf2f6ff, 8); lamp(2, 1, 7, .5, 6, 0xffffff, 5);
-    lamp(0, -6, 2, 8, 1.8, 0x2a5cff, 9); lamp(-4, -4, 4, 3, 2, 0x2456f0, 6); lamp(7, -2, 1, 2.4, 6, 0xff1a20, 9); lamp(-7, -2, -2, 1.2, 8, 0xffffff, 4); lamp(0, 7, -3, 8, 2, 0xffffff, 4);
-    const pm = new T.PMREMGenerator(gl); scene.environment = pm.fromScene(room, .015).texture;
+    lamp(-4, 5, 4, 3, 3, 0xffffff, 7); lamp(5, 3, 4, 1, 6, 0xffffff, 6); lamp(0, 7, -1, 9, 3, 0xe8ffff, 3); lamp(-7, 0, 1, 1.4, 7, 0xffffff, 3); lamp(0, -5, 4, 10, 2.2, 0x021d22, 1); lamp(-2, -1, 8, 7, .7, 0x03262c, 1); lamp(3, 0, 7, 1.1, 5, 0xffffff, 5); lamp(1, 1, 8, 5, .5, 0xffffff, 4); lamp(7, -3, -2, 4, 5, 0xffa0d8, 2);
+    lamp(0, 0, -8, 12, 12, 0x9fe9ee, 1.3);
+    scene.environment = new T.PMREMGenerator(gl).fromScene(room, .01).texture;
+    const sun = new T.DirectionalLight(0xffffff, 1.6); sun.position.set(-3, 5, 6); scene.add(sun);
 
-    // Raise the continents out of a black mirror ocean.
-    const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
-    const x2 = c.getContext('2d', { willReadFrequently: true }); x2.drawImage(img, 0, 0);
-    const px = x2.getImageData(0, 0, 1024, 512).data;
-    const h = (u, v) => { // smooth sample
-      const X = u * 1024 - .5, Y = Math.min(510, Math.max(0, v * 512 - .5)), a = Math.floor(X), b = Math.floor(Y), f = X - a, g = Y - b;
-      const p = (i, j) => px[(j * 1024 + ((i % 1024) + 1024) % 1024) * 4] / 255;
-      return (p(a, b) * (1 - f) + p(a + 1, b) * f) * (1 - g) + (p(a, b + 1) * (1 - f) + p(a + 1, b + 1) * f) * g;
+    // Sky wall, so the clear plastic has something to bend.
+    const st = new T.CanvasTexture(sky); st.colorSpace = T.SRGBColorSpace;
+    const wall = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: st })); wall.position.z = -6; scene.add(wall);
+
+    const rig = new T.Group(), toy = new T.Group(); toy.rotation.z = -.17; rig.add(toy); scene.add(rig);
+    const rr = (w, h, r) => { const s = new T.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
+    const slab = (w, h, r, d, b, mat, x, y, z, to = toy) => { const g = new T.ExtrudeGeometry(rr(w - b * 2, h - b * 2, Math.max(.01, r - b)), { depth: d, bevelThickness: b, bevelSize: b, bevelSegments: 8, curveSegments: 12 }); g.translate(0, 0, -d / 2); const m = new T.Mesh(g, mat); m.position.set(x, y, z); to.add(m); return m; };
+    const shell = new T.MeshPhysicalMaterial({ color: 0xe2ff5a, transmission: 1, thickness: .5, ior: 1.36, roughness: .04, attenuationColor: new T.Color(0x9dff00), attenuationDistance: 1.05, emissive: 0x7ddc00, emissiveIntensity: .2, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.1 });
+    slab(2.75, 1.95, .34, .42, .13, shell, 0, 0, 0);
+
+    // Circuit board and parts you can see through the case.
+    const std = (c, r = .4, m = 0) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+    slab(2.4, 1.6, .16, .03, .008, std(0x1f7a1c, .5), 0, 0, -.12);
+    let seed = 5; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const parts = [std(0x10240f), std(0xd8c04a, .3, 1), std(0xdfe6dc, .3, .8), std(0x0c4a12), std(0xff7bbf)];
+    for (let i = 0; i < 54; i++) { const w = .05 + rnd() * .16, h = .04 + rnd() * .1, y = (rnd() < .72 ? -.78 + rnd() * .5 : .6 + rnd() * .2); slab(w, h, .012, .04, .005, parts[Math.floor(rnd() * 5)], -1.12 + rnd() * 2.24, y, -.07); }
+    const gold = parts[1]; for (let i = 0; i < 12; i++) slab(.012, .3, .004, .01, .002, gold, -.55 + i * .05, -.66, -.095);
+    [[-1.17, .77], [1.17, .77], [-1.17, -.77], [1.17, -.77]].forEach(([x, y]) => { const s = new T.Mesh(new T.CylinderGeometry(.065, .065, .5, 24), std(0xe8efe6, .2, 1)); s.rotation.x = Math.PI / 2; s.position.set(x, y, 0); toy.add(s); });
+
+    // Black bezel and a dot-matrix screen drawn live.
+    const ink = new T.MeshPhysicalMaterial({ color: 0x06090a, roughness: .12, clearcoat: 1 });
+    slab(2.28, 1.02, .2, .06, .03, ink, -.04, .2, .33);
+    const gw = 80, gh = 32, small = document.createElement('canvas'); small.width = gw; small.height = gh; const sx = small.getContext('2d', { willReadFrequently: true });
+    const big = document.createElement('canvas'); big.width = gw * 10; big.height = gh * 10; const bx = big.getContext('2d'), lcd = new T.CanvasTexture(big); lcd.colorSpace = T.SRGBColorSpace; lcd.anisotropy = 8;
+    const screen = new T.Mesh(new T.PlaneGeometry(1.96, .784), new T.MeshBasicMaterial({ map: lcd })); screen.position.set(-.04, .2, .398); toy.add(screen);
+    let cur = 0, line = '';
+    const type = (n) => {
+      const s = shows[cur], b = s.gone ? 'PLAYED' : s.sale ? 'TICKETS >' : 'SOON', two = n % 2 ? b : s.short;
+      if (line === cur + two) return; line = cur + two;
+      sx.fillStyle = '#fff'; sx.fillRect(0, 0, gw, gh); sx.fillStyle = '#000'; sx.font = '16px VT323, monospace'; sx.textBaseline = 'alphabetic'; sx.fillText(s.city.toUpperCase(), 3, 13); sx.fillText(two, 3, 28);
+      const d = sx.getImageData(0, 0, gw, gh).data, g = bx.createLinearGradient(0, 0, 0, gh * 10); g.addColorStop(0, '#a8ff7a'); g.addColorStop(1, '#57e85a'); bx.fillStyle = g; bx.fillRect(0, 0, gw * 10, gh * 10);
+      for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { bx.fillStyle = d[(j * gw + i) * 4] < 120 ? '#07220c' : '#0a7a2a18'; bx.fillRect(i * 10 + 1, j * 10 + 1, 8, 8); }
+      lcd.needsUpdate = true;
     };
-    const smooth = (e0, e1, t) => { t = Math.min(1, Math.max(0, (t - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
-    const geo = new T.SphereGeometry(1, 640, 320), P = geo.attributes.position, U = geo.attributes.uv, col = new Float32Array(P.count * 3);
-    for (let i = 0; i < P.count; i++) {
-      const k = h(U.getX(i), 1 - U.getY(i)), up = smooth(.25, .95, k), r = 1 + up * .034;
-      P.setXYZ(i, P.getX(i) * r, P.getY(i) * r, P.getZ(i) * r);
-      const s = .035 + smooth(.3, .55, k) * .93; col[i * 3] = s; col[i * 3 + 1] = s; col[i * 3 + 2] = s * 1.02;
-    }
-    geo.setAttribute('color', new T.BufferAttribute(col, 3)); geo.computeVertexNormals();
-    const N = geo.attributes.normal; // close the seam
-    for (let j = 0; j <= 320; j++) { const a = j * 641, b = a + 640, v = new T.Vector3(N.getX(a) + N.getX(b), N.getY(a) + N.getY(b), N.getZ(a) + N.getZ(b)).normalize(); N.setXYZ(a, v.x, v.y, v.z); N.setXYZ(b, v.x, v.y, v.z); }
-    const tilt = new T.Group(), spin = new T.Group(); tilt.add(spin); scene.add(tilt);
-    spin.add(new T.Mesh(geo, new T.MeshStandardMaterial({ vertexColors: true, metalness: 1, roughness: .13, envMapIntensity: 1.25 })));
 
-    const at = (lat, lon, r) => { const a = (lon + 180) * Math.PI / 180, b = (90 - lat) * Math.PI / 180; return new T.Vector3(-Math.cos(a) * Math.sin(b) * r, Math.cos(b) * r, Math.sin(a) * Math.sin(b) * r); };
-    // Route in the order the dated shows happen.
-    const steel = new T.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: .08 });
-    const route = shows.filter((s) => s.d).sort((a, b) => a.d - b.d);
-    for (let i = 1; i < route.length; i++) {
-      const a = at(route[i - 1].lat, route[i - 1].lon, 1), b = at(route[i].lat, route[i].lon, 1), ang = a.angleTo(b), pts = [];
-      for (let k = 0; k <= 48; k++) { const t = k / 48; pts.push(a.clone().multiplyScalar(Math.sin((1 - t) * ang)).add(b.clone().multiplyScalar(Math.sin(t * ang))).divideScalar(Math.sin(ang)).multiplyScalar(1.03 + Math.sin(t * Math.PI) * Math.min(.3, ang * .17))); }
-      spin.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 80, .0042, 8), steel));
-    }
-    const up = new T.Vector3(0, 1, 0);
-    const pins = shows.map((s) => {
-      const g = new T.Group(), n = at(s.lat, s.lon, 1); g.position.copy(n).multiplyScalar(1.03); g.quaternion.setFromUnitVectors(up, n);
-      const color = s.gone ? 0x77777f : 0xff1c22;
-      const spike = new T.Mesh(new T.ConeGeometry(.011, .13, 20), new T.MeshBasicMaterial({ color, toneMapped: false })); spike.position.y = .065;
-      const halo = new T.Mesh(new T.RingGeometry(.026, .032, 48), new T.MeshBasicMaterial({ color, transparent: true, side: T.DoubleSide, toneMapped: false })); halo.rotation.x = -Math.PI / 2; halo.position.y = .008;
-      g.add(spike, halo); g.halo = halo; g.spike = spike; spin.add(g); return g;
-    });
+    // Buttons: previous, next, buy.
+    const jelly = new T.MeshPhysicalMaterial({ color: 0xff4fae, roughness: .08, clearcoat: 1, emissive: 0x7a0a48, emissiveIntensity: .5 });
+    const arrow = (dir) => { const s = new T.Shape(); s.moveTo(-.045 * dir, .06); s.lineTo(.055 * dir, 0); s.lineTo(-.045 * dir, -.06); return new T.Mesh(new T.ShapeGeometry(s), new T.MeshBasicMaterial({ color: 0xb6ff2e, side: T.DoubleSide })); };
+    const keys = [['prev', -.92, ink], ['next', -.44, ink], ['buy', .62, jelly]].map(([k, x, m]) => { const b = slab(k === 'buy' ? .72 : .4, .24, .12, .1, .035, m, x, -.54, .32); b.userData.k = k; if (k !== 'buy') { const a = arrow(k === 'next' ? 1 : -1); a.position.z = .09; b.add(a); } return b; });
 
-    let ry = 0, rx = 0, vy = 0, target = null, cur = 0, drag = null, moved = 0, idle = 0, seen = true;
-    flyTo = (i) => {
-      cur = i; const p = at(shows[i].lat, shows[i].lon, 1);
-      let y = Math.atan2(-p.x, p.z); y += Math.round((ry - y) / (2 * Math.PI)) * 2 * Math.PI;
-      target = { y, x: shows[i].lat * Math.PI / 180 * .8 }; idle = 0; vy = 0;
-      if (calm) { ry = target.y; rx = target.x; target = null; }
+    // Meshes made offline (slime, thorns, heart).
+    const load = (n) => { const s = SHAPES[n], u = (b) => new Uint16Array(Uint8Array.from(atob(b), (c) => c.charCodeAt(0)).buffer), q = u(s.p), p = new Float32Array(q.length); for (let i = 0; i < q.length; i++) p[i] = s.lo[i % 3] + q[i] / 65535 * (s.hi[i % 3] - s.lo[i % 3]); const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setIndex(new T.BufferAttribute(u(s.i), 1)); g.computeVertexNormals(); return g; };
+    const chrome = new T.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: .05, envMapIntensity: 1.2 });
+    const thorn = new T.Mesh(load('thorn'), chrome); thorn.position.set(0, -.04, .52); thorn.scale.set(.9, .95, 1); toy.add(thorn);
+
+    const clock = { value: 0 };
+    const goo = (c, deep, sway) => { const m = new T.MeshPhysicalMaterial({ color: c, roughness: .05, clearcoat: 1, clearcoatRoughness: .02, transparent: true, envMapIntensity: 1.05, emissive: deep, emissiveIntensity: .32 });
+      m.onBeforeCompile = (s) => { s.uniforms.uT = clock;
+        s.vertexShader = 'uniform float uT;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n${sway ? 'float lo=smoothstep(-1.1,-2.7,position.y)*smoothstep(-3.6,-2.6,position.y),hi=smoothstep(1.3,2.6,position.y);transformed.x+=sin(uT*1.1+position.y*1.5)*.035*(lo+hi);transformed.xz+=normal.xz*(sin(uT*1.7+position.y*3.2)*.014*(lo+hi));' : ''}`);
+        s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'float fr=1.0-clamp(dot(normalize(vViewPosition),normal),0.,1.);diffuseColor.a=mix(.74,.98,smoothstep(.05,.8,fr));diffuseColor.a=clamp(diffuseColor.a+max(0.,dot(outgoingLight,vec3(.33))-.8),0.,1.);\n#include <opaque_fragment>'); }; return m; };
+    const slime = new T.Mesh(load('slime'), goo(0xff62b8, 0xff1f93, true)); slime.renderOrder = 2; rig.add(slime);
+    const drop = new T.Mesh(new T.SphereGeometry(.11, 32, 24), goo(0xff6fbe, 0xff2f9d, false)); drop.renderOrder = 2; drop.scale.set(1, 1.35, 1); rig.add(drop);
+
+    // Ball chain with a jelly heart and a key. The key is the way into the private folder.
+    const hang = new T.Group(); hang.position.set(-1.5, .83, .2); rig.add(hang);
+    const loop = new T.Mesh(new T.TorusGeometry(.12, .035, 16, 40), shell); loop.position.set(-1.42, .62, 0); toy.add(loop);
+    const ball = new T.SphereGeometry(.043, 20, 14), N = 21, chainA = new T.InstancedMesh(ball, chrome, N), chainB = new T.InstancedMesh(ball, chrome, N); hang.add(chainA, chainB);
+    const heart = new T.Mesh(load('heart'), goo(0xff8fd0, 0xff2f9d, false)); heart.renderOrder = 3; const heartG = new T.Group(); heart.position.y = -.5; heart.scale.setScalar(.8); heartG.add(heart); hang.add(heartG);
+    const key = new T.Group(); { const add = (g, x, y, r) => { const m = new T.Mesh(g, chrome); m.position.set(x, y, 0); if (r) m.rotation.z = r; key.add(m); }; add(new T.TorusGeometry(.17, .045, 18, 48), 0, -.2); add(new T.CylinderGeometry(.045, .045, .95, 20), 0, -.84); add(new T.TorusGeometry(.055, .025, 12, 24), 0, -.42); add(new T.CapsuleGeometry(.034, .17, 8, 16), .12, -1.24, 1.57); add(new T.CapsuleGeometry(.034, .11, 8, 16), .09, -1.08, 1.57); add(new T.SphereGeometry(.05, 20, 14), 0, -1.31); } hang.add(key);
+    key.traverse((o) => { o.userData.k = 'key'; });
+    const m4 = new T.Matrix4(); let swing = 0, sv = 0;
+    const chain = (t) => { [[chainA, -.3, 1.95, heartG], [chainB, .1, 1.45, key]].forEach(([c, dx, len, end], q) => { const a = swing * (q ? 1.25 : 1) + Math.sin(t * .9 + q * 2) * .03; let ex = 0, ey = 0; for (let i = 0; i < N; i++) { const f = i / (N - 1), an = a * f; ex = Math.sin(an) * len * f + dx * Math.sin(Math.min(1, f * 1.4) * Math.PI / 2); ey = -Math.cos(an) * len * f; m4.makeTranslation(ex, ey, (q ? .1 : .55 * f)); c.setMatrixAt(i, m4); } c.instanceMatrix.needsUpdate = true; end.position.set(ex, ey + (q ? .02 : .16), q ? .1 : .55); end.rotation.z = a * .8 + (q ? .1 : -.08); }); };
+
+    // Sparkles.
+    const fc = document.createElement('canvas'); fc.width = fc.height = 256; { const x = fc.getContext('2d'); x.translate(128, 128); x.globalCompositeOperation = 'lighter';
+      const g = x.createRadialGradient(0, 0, 0, 0, 0, 30); g.addColorStop(0, '#fff'); g.addColorStop(.22, '#fffc'); g.addColorStop(1, '#fff0'); x.fillStyle = g; x.fillRect(-128, -128, 256, 256);
+      [[0, 126, 5], [1, 126, 5], [.5, 74, 3], [1.5, 74, 3]].forEach(([a, l, w]) => { x.save(); x.rotate(a * Math.PI / 2); const q = x.createLinearGradient(-l, 0, l, 0); q.addColorStop(0, '#fff0'); q.addColorStop(.5, '#fff'); q.addColorStop(1, '#fff0'); x.fillStyle = q; x.beginPath(); x.moveTo(-l, 0); x.lineTo(0, w); x.lineTo(l, 0); x.lineTo(0, -w); x.fill(); x.restore(); }); }
+    const ft = new T.CanvasTexture(fc);
+    const stars = [[-1.2, 1.16, .8, 1.5, 0], [1.62, -.78, .8, 1.2, 1], [1.28, .55, .9, .7, 2], [-2.02, .1, .8, .6, 3], [-1.55, -1.95, .8, .7, 1.4], [2.35, 1.3, 0, .4, 4], [2.2, -1.9, 0, .45, 2.6], [-2.5, 1.7, 0, .4, 5], [.55, -2.05, .4, .55, 3.4], [-.25, -.95, .9, .55, 4.4]].map(([x, y, z, s, p]) => { const m = new T.Sprite(new T.SpriteMaterial({ map: ft, blending: T.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true })); m.position.set(x, y, z); m.renderOrder = 9; m.userData = { s, p }; rig.add(m); return m; });
+
+    let kick = 0, spinY = 0, px = 0, py = 0, seen = true, drag = null, moved = 0, turn = 0;
+    flyTo = (i) => { cur = i; line = ''; type(0); kick = 1; sv += .9; };
+    const size = () => { const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; gl.setSize(w, h, false); cam.aspect = w / h; const vh = Math.max(6.5, 5.1 / cam.aspect); cam.position.z = vh / 2 / Math.tan(12 * Math.PI / 180); cam.updateProjectionMatrix();
+      const H = 2 * Math.tan(12 * Math.PI / 180) * (cam.position.z + 6), W = H * cam.aspect, A = 1600 / 1100, k = Math.max(W / A, H) * 1.08; wall.scale.set(k * A, k, 1); rig.position.y = w > 900 ? .28 : .12; if (calm) once(); };
+    const hit = (e) => { const r = cv.getBoundingClientRect(), ray = new T.Raycaster(); ray.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), cam); const h = ray.intersectObjects([...keys, screen, ...key.children], false)[0]; return h ? h.object === screen ? 'screen' : h.object.userData.k : null; };
+    const go = (d) => { pick((cur + d + shows.length) % shows.length); if (sfx.fly) sfx.fly(); };
+    cv.addEventListener('pointerdown', (e) => { drag = e.clientX; moved = 0; cv.setPointerCapture(e.pointerId); });
+    addEventListener('pointermove', (e) => { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; if (drag !== null) { const d = e.clientX - drag; moved += Math.abs(d); turn += d * .008; sv += d * .02; drag = e.clientX; } else if (e.target === cv) cv.style.cursor = hit(e) ? 'pointer' : 'grab'; });
+    cv.addEventListener('pointerup', (e) => { drag = null; if (moved > 6) return; const k = hit(e); if (k === 'prev') go(-1); else if (k === 'next') go(1); else if (k === 'buy' || k === 'screen') { openWin('w-tix'); if (sfx.open) sfx.open(); } else if (k === 'key') $('folder').click(); else { kick = 1; sv += 1.4; } const b = keys.find((x) => x.userData.k === k); if (b) b.userData.p = 1; });
+    cv.addEventListener('pointercancel', () => { drag = null; });
+
+    const pose = (t, dt) => {
+      clock.value = t; kick *= Math.exp(-dt * 3); if (drag === null) turn *= Math.exp(-dt * 1.6);
+      const q = Math.sin(t * 16) * kick * .06; spinY += ((px * .16 + Math.max(-1.1, Math.min(1.1, turn))) - spinY) * (1 - Math.exp(-dt * 6));
+      rig.rotation.y = spinY; rig.rotation.x += (py * .07 - rig.rotation.x) * (1 - Math.exp(-dt * 5)); toy.scale.set(1 + q, 1 - q, 1); toy.position.y = Math.sin(t * .8) * .015;
+      sv += (-swing * 14 - sv * 1.5) * dt; swing = Math.max(-.7, Math.min(.7, swing + sv * dt)); chain(t);
+      const f = (t % 4.2) / 4.2; drop.visible = f > .3; const y = (f - .3) * 2.94; drop.position.set(-.35, -2.12 - y * y * 9, .12); drop.scale.set(1 - Math.min(.35, y * .8), 1.35 + y * 1.5, 1);
+      stars.forEach((s) => { const w = .55 + .45 * Math.sin(t * 1.9 + s.userData.p * 2); s.scale.setScalar(s.userData.s * (.55 + .6 * w)); s.material.opacity = .35 + .65 * w; s.material.rotation = t * .06; });
+      keys.forEach((b) => { b.userData.p = (b.userData.p || 0) * Math.exp(-dt * 9); b.position.z = .32 - b.userData.p * .07; });
+      type(Math.floor(t / 2.6));
     };
-    const size = () => { const w = cv.clientWidth, H = cv.clientHeight; if (w && H) { gl.setSize(w, H, false); cam.aspect = w / H; cam.updateProjectionMatrix(); } };
+    const once = () => { pose(1.7, .4); gl.render(scene, cam); };
+    const i0 = shows.findIndex((s, i) => $('list').querySelectorAll('button')[i].getAttribute('aria-pressed') === 'true'); cur = Math.max(0, i0);
     const ro = new ResizeObserver(size); ro.observe(cv); size();
     const io = new IntersectionObserver((e) => { seen = e[0].isIntersecting; }); io.observe(cv);
-
-    cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY }; moved = 0; target = null; vy = 0; cv.setPointerCapture(e.pointerId); });
-    cv.addEventListener('pointermove', (e) => {
-      if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y, k = 3.2 / cv.clientWidth;
-      moved += Math.abs(dx) + Math.abs(dy); vy = dx * k; ry += vy; if (e.pointerType === 'mouse') rx = Math.max(-1.1, Math.min(1.1, rx + dy * k)); drag = { x: e.clientX, y: e.clientY }; idle = 0;
-    });
-    const end = (e) => {
-      if (drag && moved < 6 && e.type === 'pointerup') {
-        const r = cv.getBoundingClientRect(), v = new T.Vector3(); let best = 34, hit = -1;
-        pins.forEach((p, i) => { p.getWorldPosition(v); if (v.z < .15) return; v.project(cam); const d = Math.hypot((v.x + 1) / 2 * r.width + r.left - e.clientX, (1 - v.y) / 2 * r.height + r.top - e.clientY); if (d < best) { best = d; hit = i; } });
-        if (hit >= 0) { pick(hit); if (sfx.fly) sfx.fly(); }
-      }
-      drag = null;
-    };
-    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
-
-    flyTo(shows.findIndex((s, i) => $('list').querySelectorAll('button')[i].getAttribute('aria-pressed') === 'true')); if (!calm) ry = target.y - 2.4;
-    let last = 0;
-    const frame = (t) => {
-      requestAnimationFrame(frame); if (!seen) return;
-      const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
-      if (target) { const k = 1 - Math.exp(-dt * 2.6); ry += (target.y - ry) * k; rx += (target.x - rx) * k; if (Math.abs(target.y - ry) < .002) { target = null; } }
-      else if (!drag) { ry += vy; vy *= Math.exp(-dt * 2.4); idle += dt; if (!calm && idle > 6) ry += dt * .07 * Math.min(1, (idle - 6) / 2); }
-      spin.rotation.y = ry; tilt.rotation.x = rx;
-      pins.forEach((p, i) => { const s = i === cur, w = calm ? .5 : (t / 1500 + i * .13) % 1; p.halo.scale.setScalar(s ? 1 + w * 2.6 : 1); p.halo.material.opacity = s ? 1 - w : .55; p.spike.scale.set(s ? 1.5 : 1, s ? 1.5 : .6, s ? 1.5 : 1); p.spike.position.y = s ? .0975 : .039; });
-      gl.render(scene, cam);
-    };
-    requestAnimationFrame(frame);
+    if (document.fonts) document.fonts.load('16px VT323').then(() => { line = ''; if (calm) once(); }, () => {});
+    if (calm) { const f0 = flyTo; flyTo = (i) => { f0(i); once(); }; once(); return; }
+    let last = 0; const loopF = (n) => { requestAnimationFrame(loopF); if (!seen) return; const t = n / 1000, dt = Math.min(.05, t - last || .016); last = t; pose(t, dt); gl.render(scene, cam); };
+    requestAnimationFrame(loopF);
   }
 }
 </script>
